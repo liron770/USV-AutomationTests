@@ -18,91 +18,51 @@ import requests
 
 
 class TestGetEndpoints:
-    def test_get_nic(self) -> None:
-        assertion_Get("/api/getNic",instanceType=dict)
+    def test_get_root(self) -> None:
+        assertion_Get("")
 
-    def test_get_channels_status(self) -> None:
-       assertion_Get("/api/getchannelsstatus",instanceType=dict)
+    def test_get_api_info(self) -> None:
+       assertion_Get("/api-info")
 
-    def test_get_profiles(self) -> None:
-        assertion_Get("/api/getProfiles",instanceType=dict)
+    def test_get_api_docs(self) -> None:
+        assertion_Get("/api-docs")
 
-    def test_get_labels(self) -> None:
-        assertion_Get("/api/Getlabels")
+    def test_get_arpa_msg(self) -> None:
+        assertion_Get("/get_arpa_msg")
 
-    def test_keep_alive(self) -> None:
-        assertion_Get("/api/keepAlive")
+    def test_status(self) -> None:
+        assertion_Get("/status")
 
-    def test_set_search_locations_missing_params(self) -> None:
-        assertion_Get("/api/SetSearchLocations",responseCodes=(400,), isJson=False)
+    def test_check_port_release(self) -> None:
+        assertion_Get("/check_port_release")
 
-    #some server should play
-    def test_set_search_locations_with_params(self) -> None:
-        assertion_Get("/api/SetSearchLocations",params=SET_SEARCH_LOCATIONS_PARAMS ,isJson=False)
+    def test_configuration(self) -> None:
+        assertion_Get("/configuration")
 
 class TestPostJsonEndpoints:
-    #some server should play (add also for true)
-    def test_no_gps_mode(self) -> None:
-        assertion_Post("/api/noGpsMode",json=NO_GPS_MODE_JSON)
+    def test_start(self) -> None:
+        assertion_Post("/start")
+    def test_stop(self) -> None:
+        assertion_Post("/stop")
+    def test_start_rtsp(self) -> None:
+         assertion_Post("/start_rtsp")
+    def test_stop_rtsp(self) -> None:
+        assertion_Post("/stop_rtsp")
+    def test_bitrate(self) -> None:
+        assertion_Post("/bitrate?bitrate=3000000")
+    def test_imu(self) -> None:
+        assertion_Post("imu?pitch=1&roll=2")
+    def test_XML(self) -> None:
+        assertion_Post("/cot/xml?xml={XML}")
+    def test_stop_server_day_mode(self) -> None:
+        assertion_Post("/stop_server_day_mode")
 
-    # # to do: i need to make a for loop to do all of then and make it parallel
-    # #and the triton server should work
-    # #and there is needed a profile!
-    def test_start_channel(self) -> None:
-        assertion_Post("/api/startchannel",json=START_CHANNEL)
 
-    def test_stop_channel(self) -> None:
-         assertion_Post("/api/stopchannel",json=STOP_CHANNEL)
-
-    @pytest.mark.skip(reason="Missing required query parameter: \'server_id\' (returns 400)")
-    def test_send_ts(self) -> None:
-        assertion_Post("/api/sendTS")
-    @pytest.mark.skip(reason="Missing required query parameter: \'server_id\' (returns 400)")
-    def test_stop_ts(self) -> None:
-        assertion_Post("/api/stopTS")
-
-    def test_set_parameters(self) -> None:
-        assertion_Post("/api/setParameters",json=SET_PARAMETERS)
     
-    def test_get_parameters(self) -> None:
-        assertion_Post("/api/getParameters",json=GET_PARAMETERS)
-
-        # i think that i need to assert that i get the parameters of the channelId 1
-    def test_add_detector(self) -> None:
-        assertion_Post("/api/addDetector", json=ADD_DETECTOR)
-    i need to check with mayyan 
-
-      def test_remove_detector(self) -> None:
-          assertion_Post("/api/removeDetector", json=REMOVE_DETECTOR)
 
 
-    def test_pixel2geo(self) -> None:
-        assertion_Post("/api/pixel2geo",json=PIXEL2GEO)
-
-    def test_geo2pixel(self) -> None:
-        assertion_Post("/api/geo2pixel",json=GEO2PIXEL)
-    @pytest.mark.skip(reason="not supported in development")
-    def test_restart_protrack(self) -> None:
-        assertion_Post("/api/restartProtrack",json=RESTART_PORTRACK)
- 
-    #python -> channel1 -> vis
-    def test_set_labels(self) -> None:
-        assertion_Post("/api/Setlabels",json=SET_LABELS)
-
-    @pytest.mark.skip(reason="not allowed (returns 405), in master server there is not function called that")
-    def test_set_sahi_config(self) -> None:
-        assertion_Post("/api/SetSahiConfig",json=SET_SAHI_CONFIG)
     
-    def test_remove_profile(self,) -> None:
-        assertion_Post("/api/removeProfile",json=REMOVE_PROFILE)
 
-    def test_restart_neuronic_server(self) -> None:
-        restartNeuronicServer("/api/restartNeuronicServer")
 
-   ##the geo should work to do restart
-    def test_restart_channel(self) -> None:
-        assertion_Post("/api/restartchannel", json=RESTART_CHANNEL)
 
-class TestMultipartEndpoints:
-    def test_get_selected_files(self) -> None:
-        selectedFiles("/api/getSelectedFiles")
+

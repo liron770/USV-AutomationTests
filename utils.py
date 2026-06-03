@@ -34,18 +34,3 @@ def assertion_Post(apiUrl,json=None, responseCodes=(200,)) -> None:
         print("BODY:", r.text)
         assert_status_in(r, responseCodes)
         assert_json_if_ok(r)
-def restartNeuronicServer(apiUrl) -> None:
-        try:
-            SESSION.post(_url(apiUrl))
-        except requests.exceptions.ConnectionError:
-            pass  
-        time.sleep(5)
-        assertion_Get("/api/getProfiles")
-def selectedFiles(apiUrl) -> None:
-    data = {
-    "file1": "vis960sfull_d.onnx",
-    "file3": "vis960sfull_c.onnx",
-    "file4": "vis960sfull.yaml",
-    "size": "960"
-    }
-    r = SESSION.post(_url(apiUrl), json=data)
